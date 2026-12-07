@@ -1,0 +1,8 @@
+[Unit]
+Description=Umbrel Encrypted Offsite Backup (Kopia + Rclone)
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=__REPO_DIR__/scripts/umbrel-backup.sh

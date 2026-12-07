@@ -1,0 +1,7 @@
+# Optional extra Kopia ignore patterns (relative to /home/umbrel/umbrel/app-data).
+# Copy this file to custom-excludes.txt and add one pattern per line.
+# Lines starting with # are ignored.
+
+# Example: exclude large media downloads or regenerable thumbnails
+# jellyfin/data/config/metadata
+# some-app/data/downloads

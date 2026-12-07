@@ -1,0 +1,17 @@
+# Secrets, local configuration, and credentials (NEVER commit these)
+.env
+*.env
+!config.env.example
+.kopia-pass
+*.pass
+*.key
+*.pem
+rclone.conf
+repository.config
+
+# Local exclusions and runtime artifacts
+custom-excludes.txt
+*.log
+backup-staging/
+__pycache__/
+.DS_Store
