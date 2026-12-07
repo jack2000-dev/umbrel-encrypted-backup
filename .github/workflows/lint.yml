@@ -1,0 +1,38 @@
+name: Shell Lint & Safety Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: bash -n & ShellCheck
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check bash syntax (bash -n)
+        run: |
+          for f in install.sh scripts/*.sh; do
+            echo "Checking syntax: $f"
+            bash -n "$f"
+          done
+
+      - name: Run ShellCheck
+        run: shellcheck -S warning install.sh scripts/*.sh
+
+      - name: Verify no sensitive files are tracked
+        run: |
+          forbidden="$(git ls-files | grep -E '(\.kopia-pass|^config\.env$|rclone\.conf|repository\.config|\.log$)' || true)"
+          if [ -n "$forbidden" ]; then
+            echo "ERROR: Forbidden sensitive/runtime files tracked in Git:"
+            echo "$forbidden"
+            exit 1
+          fi
+          echo "No sensitive files tracked."

@@ -89,8 +89,8 @@ else
 fi
 
 # --- Prepare staging directory ---
-mkdir -p "${STAGING_DIR}/postgres" "${STAGING_DIR}/mysql" "${STAGING_DIR}/sqlite"
-rm -rf "${STAGING_DIR}/postgres/"* "${STAGING_DIR}/mysql/"* "${STAGING_DIR}/sqlite/"*
+mkdir -p "${STAGING_DIR:?}/postgres" "${STAGING_DIR}/mysql" "${STAGING_DIR}/sqlite"
+rm -rf "${STAGING_DIR:?}/postgres/"* "${STAGING_DIR:?}/mysql/"* "${STAGING_DIR:?}/sqlite/"*
 
 # --- 1. Dump running PostgreSQL and MySQL/MariaDB containers ---
 dump_container_databases() {
